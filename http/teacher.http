@@ -1,0 +1,44 @@
+###
+GET http://localhost:8081/api/teacher
+
+###
+POST http://localhost:8081/api/teacher
+Content-Type: application/json
+
+{
+    
+        "document": 1006,
+        "firstName": "Juan",
+        "secondName": "Carlos",
+        "firstLastName": "Pérez",
+        "secondLastName": "Gómez",
+        "email": "juan.perez@example.com",
+        "indicative": "+57",
+        "phoneNumber": "3001234567",
+        "address": "Calle 123 #45-67",
+        "addtionalAddress": "Apartamento 101, Edificio Sol",
+        "city": "Cartagena"
+    
+}
+###
+PUT http://localhost:8081/api/teacher/102547895
+Content-Type: application/json
+
+{
+    
+        "document": 1006,
+        "firstName": "Jorge",
+        "secondName": "Carlos",
+        "firstLastName": "Pérez",
+        "secondLastName": "Gómez",
+        "email": "juan.perez@example.com",
+        "indicative": "+57",
+        "phoneNumber": "3001234567",
+        "address": "Calle 123 #45-67",
+        "addtionalAddress": "Apartamento 101, Edificio Sol",
+        "city": "Cartagena"
+    
+}
+
+###
+DELETE http://localhost:8081/api/teacher/102547895

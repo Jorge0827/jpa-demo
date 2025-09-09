@@ -1,0 +1,23 @@
+GET http://localhost:8081/api/cities
+
+###
+POST http://localhost:8081/api/cities
+Content-Type: application/json
+
+{
+"name": "Cartagena",
+"department": "Bolívar"
+}
+
+###
+PUT http://localhost:8081/api/cities/Quibdó
+Content-Type: application/json
+
+{
+"name": "",
+"department": ""
+}
+
+###
+DELETE http://localhost:8081/api/cities/Cartagena
+
