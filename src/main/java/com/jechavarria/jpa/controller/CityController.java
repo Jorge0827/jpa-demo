@@ -9,13 +9,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jechavarria.jpa.model.dto.CityUpdateRequest;
 import com.jechavarria.jpa.model.entities.City;
 import com.jechavarria.jpa.service.Cities.CityService;
 
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
-
 
 
 @RestController
@@ -34,14 +33,20 @@ public class CityController {
         return cityService.getAll();
     }
 
+    @GetMapping("/by_department/{name}")
+    public List<City> getByDepartment(@PathVariable String name) {
+        return cityService.getByDepartment(name);
+    }
+    
+
     @PostMapping
     public City addCity(@RequestBody City city) {
         return cityService.createCity(city);
     }
 
     @PutMapping("/{name}")
-    public City updateCity(@PathVariable String name, @RequestBody City city) {
-        return cityService.updateCity(name, city);
+    public City updateCity(@PathVariable String name, @RequestBody CityUpdateRequest data) {
+        return cityService.updateCity(name, data);
     }
 
     @DeleteMapping("/{name}")

@@ -10,14 +10,17 @@ Content-Type: application/json
 }
 
 ###
-PUT http://localhost:8081/api/cities/Quibdó
+PUT http://localhost:8081/api/cities/Popayan
 Content-Type: application/json
 
 {
-"name": "",
-"department": ""
+"department": "Cauca"
 }
 
 ###
 DELETE http://localhost:8081/api/cities/Cartagena
+
+
+### Lsita de ciudades por departamento
+GET http://localhost:8081/api/cities/by_department/t
 

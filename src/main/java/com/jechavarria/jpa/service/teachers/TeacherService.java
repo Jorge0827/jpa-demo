@@ -2,16 +2,14 @@ package com.jechavarria.jpa.service.teachers;
 
 import java.util.List;
 
-import com.jechavarria.jpa.model.entities.Teacher;
-
+import com.jechavarria.jpa.model.dto.TeacherCreateRequest;
+import com.jechavarria.jpa.model.dto.TeacherResponse;
 public interface TeacherService {
 
-    List<Teacher> getAll();
+    List<TeacherResponse> getAll();
 
-    Teacher createTeacher(Teacher newTeacher);
+    TeacherResponse create(TeacherCreateRequest teacherCreateRequest);
 
-    Teacher updateTeacher(Integer document, Teacher teacher);
-
-    Teacher deleteTeacher(Integer document);
+    
 
 }

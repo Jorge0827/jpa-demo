@@ -3,6 +3,8 @@ package com.jechavarria.jpa.model.entities;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -16,7 +18,7 @@ public class Teacher {
     @Column(name = "primer_nombre", length = 50, nullable = false)
     private String firstName;
 
-    @Column(name = "segundo_nombre", length = 50, nullable = false)
+    @Column(name = "segundo_nombre", length = 50)
     private String secondName;
 
     @Column(name = "primer_apellido", length = 50, nullable = false)
@@ -40,14 +42,16 @@ public class Teacher {
     @Column(name = "direccion_adicional", length = 500)
     private String addtionalAddress;
 
-    @Column(name = "ciudad", length = 25, nullable = false)
-    private String city;
+    //@Column(name = "ciudad", length = 25, nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "ciudad", referencedColumnName = "nombre", nullable = false)
+    private City city;
 
     public Teacher() {
     }
 
     public Teacher(Integer document, String firstName, String secondName, String firstLastName, String secondLastName,
-            String email, String indicative, String phoneNumber, String address, String addtionalAddress, String city) {
+            String email, String indicative, String phoneNumber, String address, String addtionalAddress, City city) {
         this.document = document;
         this.firstName = firstName;
         this.secondName = secondName;
@@ -141,11 +145,11 @@ public class Teacher {
         this.addtionalAddress = addtionalAddress;
     }
 
-    public String getCity() {
+    public City getCity() {
         return city;
     }
 
-    public void setCity(String city) {
+    public void setCity(City city) {
         this.city = city;
     }
 

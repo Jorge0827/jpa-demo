@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.jechavarria.jpa.model.dto.CityUpdateRequest;
 import com.jechavarria.jpa.model.entities.City;
 
 import com.jechavarria.jpa.repository.CityRepository;
@@ -30,13 +31,15 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
-    public City updateCity(String nameCity, City city) {
+    public City updateCity(String nameCity, CityUpdateRequest data) {
         // Buscar la ciudad existente
-        var existingCity = cityRepository.findById(nameCity)
-                .orElseThrow(() -> new RuntimeException("Ciudad no fue encontrada con id: " + nameCity));
-
-        // Solo actualizar el departamento, el nombre de la ciudad no se puede cambiar
-        existingCity.setDepartment(city.getDepartment());
+        City existingCity = cityRepository.findById(nameCity)
+                .orElseThrow(() -> new RuntimeException("Ciudad no encontrada con nombre: " + nameCity));
+        
+        // Actualizar solo el departamento
+        existingCity.setDepartment(data.getDepartment());
+        
+        // Guardar la ciudad actualizada
         return cityRepository.save(existingCity);
     }
 
@@ -46,6 +49,12 @@ public class CityServiceImpl implements CityService {
                 .orElseThrow(() -> new RuntimeException("Ciudad no fue encontrada con id: " + nameCity));
         cityRepository.delete(city);
         return city;
+    }
+
+
+    @Override
+    public List<City> getByDepartment(String name) {
+        return cityRepository.findByDepartmentContainingIgnoreCase(name);
     }
 
 }

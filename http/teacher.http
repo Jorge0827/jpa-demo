@@ -6,19 +6,16 @@ POST http://localhost:8081/api/teacher
 Content-Type: application/json
 
 {
-    
-        "document": 1006,
-        "firstName": "Juan",
-        "secondName": "Carlos",
-        "firstLastName": "Pérez",
-        "secondLastName": "Gómez",
-        "email": "juan.perez@example.com",
-        "indicative": "+57",
-        "phoneNumber": "3001234567",
-        "address": "Calle 123 #45-67",
-        "addtionalAddress": "Apartamento 101, Edificio Sol",
-        "city": "Cartagena"
-    
+        "document": 1001254418,
+        "firstName": "Juliana",
+        "firstLastName": "Londoño",
+        "secondLastName": "Lopez",
+        "email": "jll02@email.com",
+        "phoneNumber": "3254123465",
+        "indicative": "+57 ",
+        "address": "Barrio Antioquia #45 -12",
+        "addtionalAddress": "Cerca al estadio Pascual Guerrero",
+        "city": "Popayan"
 }
 ###
 PUT http://localhost:8081/api/teacher/102547895
@@ -26,17 +23,18 @@ Content-Type: application/json
 
 {
     
-        "document": 1006,
-        "firstName": "Jorge",
-        "secondName": "Carlos",
+        "document": 1001,
+        "firstName": "Carlos",
+        "secondName": "Andres",
         "firstLastName": "Pérez",
         "secondLastName": "Gómez",
-        "email": "juan.perez@example.com",
+        "email": "carlos.perez@example.com",
+        "phone": "3001234567",
         "indicative": "+57",
-        "phoneNumber": "3001234567",
-        "address": "Calle 123 #45-67",
-        "addtionalAddress": "Apartamento 101, Edificio Sol",
-        "city": "Cartagena"
+        "address": "Cra 10 #20-30,Apto 301",
+        "addtionalAddress": "Cerca al estadio Pascual Guerrero",
+        "city": "Bogota"
+        
     
 }
 
